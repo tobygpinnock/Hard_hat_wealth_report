@@ -52,16 +52,31 @@ footer{background:#233446;color:#edf3f8;padding:23px 0;font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.wrap{width:calc(100% - 32px)}.bar{flex-wrap:wrap;padding-block:14px;gap:8px 18px}.hero .wrap,.grid{grid-template-columns:minmax(0,1fr)}.hero-copy{padding:36px 0 26px}.hero-photo{min-height:220px}.hero .wrap{padding-bottom:16px}}
+
+.hero{background:#21364a;color:white}
+.hero-copy{padding-block:clamp(55px,8vw,112px)}
+.hero h1{max-width:11ch;font-family:system-ui,sans-serif;font-size:clamp(2.8rem,5.4vw,5.1rem);font-weight:850;letter-spacing:-.065em;line-height:.99}
+.hero p{color:#e0ebf4;max-width:38ch}
+.hero .button{background:#b5d1e8;color:#172b3c}
+.hero .button:hover{background:#d0e3f3}
+.hero-photo{overflow:hidden}
+.hero-photo img{object-position:center}
+#calculators{grid-template-columns:repeat(2,minmax(0,1fr))}
+#calculators article:first-child{grid-column:1/-1;background:#e8eff5;border-top-color:#315776;padding:clamp(19px,3vw,34px)}
+#calculators article:first-child h3{font-size:clamp(1.45rem,3vw,2rem)}
+#calculators article:first-child .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:14px}
+#calculators article:first-child output{background:#233b51;color:white;font-size:clamp(1.15rem,2.5vw,1.55rem);padding:15px 18px}
+@media(max-width:620px){#calculators{grid-template-columns:minmax(0,1fr)}.hero-copy{padding-block:36px 26px}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="/">Hard Hat Wealth Report</a><nav aria-label="Main"><a href="#tools">Calculators</a><a href="#learn">Money guides</a><a href="#newsletter">Newsletter</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
-<div class="hero-copy"><h1>Money tools for the trades.</h1><p>Plan for slow months, build an emergency fund, and work out what to save for retirement.</p><a class="button" href="#tools">Use the calculators</a></div>
+<div class="hero-copy"><h1>Save in summer. Cover winter.</h1><p>Construction work can slow down in winter. Find out how much to set aside from your summer pay to cover the bills.</p><a class="button" href="#tools">Find my savings target</a></div>
 <div class="hero-photo"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Workers on a construction site" fetchpriority="high"></div>
 </div></section>
-<section id="tools"><div class="wrap"><h2>Calculators</h2><p class="section-intro">Enter your own numbers to see what to set aside. All amounts are in US dollars.</p><div class="grid" id="calculators"></div></div></section>
+<section id="tools"><div class="wrap"><h2>How much should I set aside?</h2><p class="section-intro">Start with your winter bills and any income you expect during the slow months.</p><div class="grid" id="calculators"></div></div></section>
 <section id="learn"><div class="wrap"><h2>Money guides</h2><div class="grid notes">
 <article><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Construction site" loading="lazy"><h3>Budget around base pay</h3><p>Use regular pay for recurring bills. Set aside some overtime pay for savings or debt before adding new expenses.</p></article>
 <article><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Construction plans" loading="lazy"><h3>Plan for gaps between jobs</h3><p>Start with rent, utilities, groceries, and other bills you’ll still need to pay when work slows down.</p></article>
