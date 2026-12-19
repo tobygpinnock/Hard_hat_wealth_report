@@ -30,12 +30,6 @@ output{display:block;background:#f5f4ef;padding:14px;margin:14px 0 6px;font-size
 <footer>HARD HAT WEALTH REPORT<br>For financial education. Seek professional advice for your individual circumstances. Photography from Unsplash.</footer>
 <script>
 const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
-function growth(balance, contribution, annualRate, years) {
-  const rate = annualRate / 1200;
-  const months = years * 12;
-  const gain = Math.expm1(months * Math.log1p(rate));
-  return balance * (1 + gain) + contribution * (rate ? gain / rate : months);
-}
 function winterSavings(expenses, income, winterMonths, saved, summerMonths) {
   if (winterMonths <= 0 || summerMonths <= 0) return 'Enter positive month counts';
   const gap = Math.max(0, expenses - income) * winterMonths;
@@ -62,7 +56,6 @@ function retirementContribution(age, retirementAge, saved, annualRate, goal) {
 }
 const calculators = [
   ['Summer Savings for Winter',['Monthly winter essentials ($)','Expected monthly winter take-home income ($)','Slow winter months','Already set aside for winter ($)','Months left to save'],[3000,1000,3,1000,5],winterSavings,'Use zero if you expect no winter income. Weekly estimates use 52 weeks per year. Choose either the weekly or monthly target.'],
-  ['Compound growth',['Initial savings','Monthly contribution','Annual return %','Years'],[1000,300,7,20],growth,'Monthly compounding and end-of-month contributions.'],
   ['How Much Should I Save for Retirement?',['Current age','Expected retirement age','Already saved for retirement ($)','Expected annual return (%)','Target balance at retirement ($)'],[35,65,25000,5,500000],retirementContribution,'Assumes steady returns, monthly compounding and end-of-month deposits. Use a goal in future dollars. Estimate excludes inflation adjustments, taxes and fees. Returns can vary.'],
   ['Emergency fund',['Essential monthly expenses','Months of coverage'],[3000,6],(expenses, months) => expenses * months,'Target cash reserve.']
 ];
