@@ -3,96 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hard Hat Wealth Report</title>
-<meta name="description" content="Practical money tools for people working in construction.">
+<title>Hard Hat Wealth Report | Money Guides for Construction Workers</title>
+<meta name="description" content="Practical guides for construction workers on changing hours, overtime pay, gaps between jobs, emergency savings, and retirement benefits.">
 <style>
-:root{--ink:#203141;--muted:#4c6172;--line:#d4dfe7;--paper:#f5f7f9;--blue:#315776;--light:#e8eff5;--wrap:1180px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-a{color:inherit}
-:focus-visible{outline:3px solid #5184ae;outline-offset:4px}
-.wrap{width:min(var(--wrap),calc(100% - 48px));margin-inline:auto}
-header{background:white;border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px}
-.brand{display:inline-flex;align-items:center;gap:9px;font-size:clamp(1.35rem,2.6vw,1.85rem);font-weight:800;line-height:1.1;letter-spacing:-.045em;text-decoration:none}
-.brand-icon{flex:none;width:1.2em;height:1.2em;color:var(--blue)}
-nav{display:flex;gap:clamp(12px,3vw,32px);flex-wrap:wrap}
-nav a{color:var(--muted);font-size:.875rem;font-weight:650;text-decoration:none}
-nav a:hover{text-decoration:underline}
-.hero{background:#dce7ef}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:stretch}
-.hero-copy{padding:clamp(42px,7vw,94px) clamp(22px,5vw,68px) clamp(42px,7vw,94px) 0}
-h1,h2,h3,p{margin-top:0}
-h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em}
-h1{font-size:clamp(2.7rem,5.8vw,5.3rem);line-height:.98;margin-bottom:22px;max-width:10ch}
-h2{font-size:clamp(2.2rem,4vw,3.25rem);line-height:1.06;margin-bottom:12px}
-h3{font-size:1.12rem;line-height:1.25;letter-spacing:-.015em;margin-bottom:12px}
-.hero p{font-size:1.055rem;color:#334d63;max-width:36ch;margin-bottom:25px}
-.hero-photo{position:relative;min-height:260px;background:#91a4b5}
-.hero-photo img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center}
-.button,button{display:inline-block;background:var(--blue);color:white;border:1px solid transparent;border-radius:4px;padding:11px 17px;font:inherit;font-size:.9rem;font-weight:700;text-decoration:none;cursor:pointer}
-.button:hover,button:hover{background:#203f58}
-section:not(.hero){padding-block:clamp(38px,6vw,76px)}
-.section-intro{color:var(--muted);margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#calculators article{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-top:3px solid #839fb6;border-radius:4px;padding:19px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:end;margin-bottom:18px}
-label{display:block;font-size:.81rem;font-weight:650;line-height:1.3}
-input{display:block;width:100%;margin-top:5px;border:1px solid #8498a9;border-radius:3px;padding:8px;color:var(--ink);background:white;font:inherit;font-size:1rem}
-output{display:block;margin-top:auto;padding:12px;background:var(--light);color:#223f58;font-size:1rem;font-weight:750;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-small{display:block;margin-top:9px;color:var(--muted);font-size:.79rem;line-height:1.45}
-#learn{background:white}
-.notes article{border-top:1px solid var(--line);padding-top:16px}
-.notes img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:16px}
-.notes p{color:var(--muted);font-size:.93rem;margin-bottom:0}
-#newsletter{background:var(--light)}
-#newsletter form{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
-#newsletter label{width:min(100%,320px)}
-#notice{margin:12px 0 0;color:var(--muted);font-size:.85rem}
-footer{background:#233446;color:#edf3f8;padding:23px 0;font-size:.85rem}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.wrap{width:calc(100% - 32px)}.bar{flex-wrap:wrap;padding-block:14px;gap:8px 18px}.hero .wrap,.grid{grid-template-columns:minmax(0,1fr)}.hero-copy{padding:36px 0 26px}.hero-photo{min-height:220px}.hero .wrap{padding-bottom:16px}}
-
-.hero{background:#21364a;color:white}
-.hero-copy{padding-block:clamp(55px,8vw,112px)}
-.hero h1{max-width:11ch;font-family:system-ui,sans-serif;font-size:clamp(2.8rem,5.4vw,5.1rem);font-weight:850;letter-spacing:-.065em;line-height:.99}
-.hero p{color:#e0ebf4;max-width:38ch}
-.hero .button{background:#b5d1e8;color:#172b3c}
-.hero .button:hover{background:#d0e3f3}
-.hero-photo{overflow:hidden}
-.hero-photo img{object-position:center}
-#calculators{grid-template-columns:repeat(2,minmax(0,1fr))}
-#calculators article:first-child{grid-column:1/-1;background:#e8eff5;border-top-color:#315776;padding:clamp(19px,3vw,34px)}
-#calculators article:first-child h3{font-size:clamp(1.45rem,3vw,2rem)}
-#calculators article:first-child .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:14px}
-#calculators article:first-child output{background:#233b51;color:white;font-size:clamp(1.15rem,2.5vw,1.55rem);padding:15px 18px}
-@media(max-width:620px){#calculators{grid-template-columns:minmax(0,1fr)}.hero-copy{padding-block:36px 26px}}
-.bar{flex-direction:column;justify-content:center;gap:12px;padding-block:20px 16px;text-align:center}
-.brand{flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(1.75rem,6vw,3rem);gap:4px;max-width:100%}
-.brand-icon{width:1.4em;height:1.4em}
-.bar nav{justify-content:center}
+:root {
+  --ink:#192e43; --muted:#435465; --paper:#f8f5ef; --white:#fffdf8;
+  --line:#d9d8d0; --blue:#245f81; --light:#e8eff5; --wrap:1120px;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
+a { color:inherit; }
+:focus-visible { outline:3px solid #1975a0; outline-offset:4px; }
+:where(section,article)[id] { scroll-margin-top:18px; }
+.wrap { width:min(var(--wrap),calc(100% - 48px)); margin-inline:auto; }
+.skip { position:absolute; left:12px; top:8px; transform:translateY(-160%); z-index:2; padding:10px; background:white; }
+.skip:focus { transform:none; }
+header { background:var(--white); border-bottom:1px solid var(--line); }
+.bar { display:flex; justify-content:space-between; align-items:center; gap:12px 24px; min-height:66px; }
+.brand { display:inline-flex; align-items:center; gap:8px; min-height:44px; text-decoration:none; font-size:clamp(1.06rem,2.6vw,1.35rem); font-weight:800; letter-spacing:-.035em; }
+.brand-icon { flex:none; width:1.45em; height:1.45em; color:var(--blue); }
+nav { display:flex; flex-wrap:wrap; gap:0 20px; }
+nav a { display:inline-flex; align-items:center; min-height:44px; color:var(--muted); font-size:.91rem; font-weight:650; text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+h1,h2,h3,p { margin:0; }
+h1,h2 { font-family:Georgia,serif; font-weight:600; line-height:1.04; letter-spacing:-.04em; }
+h1 { font-size:clamp(2.55rem,5.2vw,4.8rem); }
+h2 { font-size:clamp(2rem,3.6vw,3rem); }
+h3 { font-size:1.14rem; line-height:1.3; letter-spacing:-.018em; }
+.hero { background:var(--ink); color:var(--white); }
+.hero .wrap { display:grid; grid-template-columns:1.05fr 1fr; }
+.hero-copy { padding:clamp(25px,4.5vw,56px) clamp(14px,4vw,48px) clamp(25px,4.5vw,56px) 0; }
+.hero-copy p { max-width:47ch; color:#e1ebf2; margin:16px 0 20px; }
+.hero-photo { position:relative; min-height:180px; background:#657888; overflow:hidden; }
+.hero-photo img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; object-position:50% 52%; }
+.button,button { display:inline-block; min-height:44px; padding:10px 15px; border:1px solid transparent; border-radius:4px; background:var(--blue); color:white; font:inherit; font-size:.92rem; font-weight:750; cursor:pointer; text-decoration:none; }
+.button:hover,button:hover { background:#183f59; }
+.hero .button { background:#b9d8ec; color:var(--ink); }
+.hero .button:hover { background:#dcecf6; }
+.hero :focus-visible { outline-color:#dcecf6; }
+section:not(.hero) { padding-block:clamp(34px,5vw,64px); }
+.section-intro { color:var(--muted); margin:10px 0 24px; max-width:65ch; }
+.question-grid,.guide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; }
+.question { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 15px; align-content:start; min-height:110px; padding:16px 19px; background:var(--white); border:1px solid var(--line); border-radius:4px; text-decoration:none; }
+.question:hover { border-color:var(--blue); }
+.question:hover h3 { text-decoration:underline; }
+.question p { grid-column:1; color:var(--muted); font-size:.94rem; }
+.arrow { color:var(--blue); font-size:1.22rem; line-height:1.2; }
+#guides { background:var(--white); border-block:1px solid var(--line); }
+.guide-grid { gap:26px 32px; }
+.guide-grid article { border-top:2px solid var(--line); padding-top:15px; }
+.guide-grid p { margin:8px 0; max-width:55ch; color:var(--muted); }
+.guide-grid a { display:inline-flex; align-items:center; min-height:44px; color:var(--blue); font-weight:700; }
+#calculators { border-top:1px solid var(--line); }
+#calculators article { border-bottom:1px solid var(--line); }
+#calculators summary { position:relative; list-style:none; cursor:pointer; padding:16px 42px 16px 12px; }
+#calculators summary::-webkit-details-marker { display:none; }
+#calculators summary::after { content:"+"; position:absolute; right:12px; top:12px; font-size:1.5rem; color:var(--blue); }
+#calculators details[open] summary::after { content:"−"; }
+#calculators summary p { margin-top:4px; color:var(--muted); font-size:.94rem; }
+#calculators summary:hover { background:var(--white); }
+.tool-body { padding:0 12px 18px; }
+.fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:12px; align-items:end; margin-bottom:16px; }
+label { display:block; font-size:.81rem; font-weight:650; line-height:1.3; }
+input { display:block; width:100%; margin-top:5px; border:1px solid #8498a9; border-radius:3px; padding:8px; color:var(--ink); background:white; font:inherit; font-size:1rem; }
+.fields input { min-height:44px; }
+output { display:block; padding:12px; background:var(--light); color:#223f58; font-weight:750; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+small { display:block; margin-top:9px; color:var(--muted); font-size:.79rem; }
+#newsletter { background:var(--light); }
+#newsletter form { display:flex; align-items:end; flex-wrap:wrap; gap:10px; }
+#newsletter label { width:min(100%,320px); }
+#notice { margin:12px 0 0; color:var(--muted); font-size:.85rem; }
+footer { background:#233446; color:#edf3f8; padding:23px 0; font-size:.85rem; }
+footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+@media(max-width:640px) {
+  .wrap { width:calc(100% - 32px); }
+  .bar { flex-wrap:wrap; gap:0 16px; padding-block:4px; }
+  nav { gap:0 18px; }
+  .hero .wrap,.question-grid,.guide-grid { grid-template-columns:minmax(0,1fr); }
+  .hero .wrap { padding-bottom:16px; }
+  .hero-copy { padding:25px 0 19px; }
+  .hero-copy p { margin-block:12px 14px; }
+  .hero-photo { height:clamp(135px,39vw,205px); min-height:0; }
+  .hero-photo img { object-position:50% 52%; }
+  .question { min-height:0; }
+}
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="/">
-<svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#main"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
   <path d="M5 21v-3a11 11 0 0 1 22 0v3" fill="#cbddea" stroke="currentColor" stroke-width="2"/>
   <path d="M13 16V6h6v10" fill="#cbddea" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
   <path d="M3 21h26v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/>
-</svg>
-<span>Hard Hat Wealth Report</span></a><nav aria-label="Main"><a href="#tools">Calculators</a><a href="#learn">Money guides</a><a href="#newsletter">Newsletter</a></nav></div></header>
-<main>
-<section class="hero"><div class="wrap">
-<div class="hero-copy"><h1>Save in summer. Cover winter.</h1><p>Construction work can slow down in winter. Find out how much to set aside from your summer pay to cover the bills.</p><a class="button" href="#tools">Find my savings target</a></div>
+</svg><span>Hard Hat Wealth Report</span></a>
+<nav aria-label="Main"><a href="#learn">Money guides</a><a href="#tools">Calculators</a><a href="#newsletter">Newsletter</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap">
+<div class="hero-copy"><h1 id="hero-title">Money guides for construction workers</h1><p>Figure out what you can afford when hours change, what to do with overtime pay, and how to cover bills between jobs.</p><a class="button" href="#learn">Explore the money guides</a></div>
 <div class="hero-photo"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Workers on a construction site" fetchpriority="high"></div>
 </div></section>
-<section id="tools"><div class="wrap"><h2>How much should I set aside?</h2><p class="section-intro">Start with your winter bills and any income you expect during the slow months.</p><div class="grid" id="calculators"></div></div></section>
-<section id="learn"><div class="wrap"><h2>Money guides</h2><div class="grid notes">
-<article><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Construction site" loading="lazy"><h3>Budget around base pay</h3><p>Use regular pay for recurring bills. Set aside some overtime pay for savings or debt before adding new expenses.</p></article>
-<article><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Construction plans" loading="lazy"><h3>Plan for gaps between jobs</h3><p>Start with rent, utilities, groceries, and other bills you’ll still need to pay when work slows down.</p></article>
-<article><h3>Check your retirement benefits</h3><p>Find out whether your employer offers a match, what you need to contribute to get it, and when the employer contributions become yours to keep.</p></article>
-</div></div></section>
+<section id="learn" aria-labelledby="questions-title"><div class="wrap">
+<h2 id="questions-title">What are you trying to figure out?</h2>
+<div class="question-grid">
+<a class="question" href="#changing-hours"><h3>How do I budget when my hours change?</h3><span class="arrow" aria-hidden="true">↗</span><p>Work out which bills a short paycheck can cover.</p></a>
+<a class="question" href="#overtime-pay"><h3>What should I do with overtime pay?</h3><span class="arrow" aria-hidden="true">↗</span><p>Decide where the extra take-home pay should go before payday.</p></a>
+<a class="question" href="#between-jobs"><h3>How do I cover bills between jobs?</h3><span class="arrow" aria-hidden="true">↗</span><p>Estimate the gap between essential bills and expected income.</p></a>
+<a class="question" href="#retirement-benefits"><h3>How do I understand my retirement benefits?</h3><span class="arrow" aria-hidden="true">↗</span><p>Find out what the plan offers and what to check when jobs change.</p></a>
+</div>
+</div></section>
+<section id="guides" aria-labelledby="guides-title"><div class="wrap">
+<h2 id="guides-title">Money guides</h2>
+<div class="guide-grid">
+<article id="changing-hours"><h3>Budget for a short paycheck</h3><p>Look at recent pay stubs and pick a conservative take-home amount based on a shorter week without overtime. List the bills due before your next paycheck, starting with housing, utilities, groceries, and getting to work.</p><p>If those bills exceed what you expect to bring home, write down the gap. That gives you a specific amount to cover when you have a better week.</p></article>
+<article id="overtime-pay"><h3>Make a plan for overtime pay</h3><p>Compare a paycheck with overtime to your usual take-home pay. The difference is what you can put to work after deductions.</p><p>Decide how much of that extra pay goes to near-term bills, your slow-season fund, or another goal. Revisit the split if your hours or bills change.</p></article>
+<article id="between-jobs"><h3>Cover bills between jobs</h3><p>List the bills that continue during a slowdown and subtract income you reasonably expect to receive. Multiply that monthly gap by the number of slow months, then subtract what you already set aside.</p><p>Use the winter tool for a slowdown you can plan for. Use the emergency fund tool to estimate a cash cushion for unexpected gaps.</p><a href="#winter-savings">Set a winter savings target</a></article>
+<article id="retirement-benefits"><h3>Check your retirement benefits</h3><p>Ask your employer or union benefits office what plan you have, when you qualify, and how contributions work. If there’s an employer match, check how much you need to contribute to get it and when you get to keep the employer contributions.</p><p>If you move between jobs, ask how the change affects your benefits and where to find your latest balance or benefit estimate.</p><a href="#retirement-savings">Estimate monthly retirement savings</a></article>
+</div>
+</div></section>
+<section id="tools" aria-labelledby="tools-title"><div class="wrap">
+<h2 id="tools-title">Calculators</h2><p class="section-intro">Choose a calculator, then enter your own numbers. All amounts are in US dollars.</p>
+<div id="calculators"></div>
+</div></section>
 <section id="newsletter"><div class="wrap"><h2>Monthly newsletter for construction workers</h2><p class="section-intro">A monthly personal finance newsletter for the construction workers building America. Each issue tackles real questions. Where does my money go? How much should I save for retirement, and how do I get started? How do I cover my bills when work slows down?</p><form id="newsletter-demo"><label>Email address<input type="email" required autocomplete="email" placeholder="you@example.com"></label><button>Try signup</button></form><p id="notice" role="status">Demo only. Email addresses aren’t collected.</p></div></section>
 </main>
 <footer><div class="wrap"><strong>Hard Hat Wealth Report</strong><span>For financial education. Photography from Unsplash.</span></div></footer>
@@ -123,15 +156,24 @@ function retirementContribution(age, retirementAge, saved, annualRate, goal) {
     : 'Check inputs';
 }
 const calculators = [
-  ['Summer Savings for Winter',['Monthly winter expenses ($)','Expected monthly winter take-home income ($)','How many slow winter months?','Already set aside for winter ($)','Months left until winter slowdown'],[3000,1000,3,1000,5],winterSavings,'Use zero if you expect no winter income. Weekly estimates use 52 weeks per year. Choose either the weekly or monthly target.'],
-  ['How Much Should I Save for Retirement?',['Current age','Expected retirement age','Already saved for retirement ($)','Expected annual return (%)','Target balance at retirement ($)'],[35,65,25000,5,500000],retirementContribution,'Assumes steady returns, monthly compounding and end-of-month deposits. Use a goal in future dollars. Estimate excludes inflation adjustments, taxes and fees. Returns can vary.'],
-  ['Emergency fund',['Essential monthly expenses','Months of coverage'],[3000,6],(expenses, months) => expenses * months,'Target cash reserve.']
+  ['Winter savings target',['Monthly winter expenses ($)','Expected monthly winter take-home income ($)','How many slow winter months?','Already set aside for winter ($)','Months left until winter slowdown'],[3000,1000,3,1000,5],winterSavings,'Use zero if you expect no winter income. Weekly estimates use 52 weeks per year. Choose either the weekly or monthly target.'],
+  ['Monthly retirement savings',['Current age','Expected retirement age','Already saved for retirement ($)','Expected annual return (%)','Target balance at retirement ($)'],[35,65,25000,5,500000],retirementContribution,'Assumes steady returns, monthly compounding and end-of-month deposits. Use a goal in future dollars. Estimate excludes inflation adjustments, taxes and fees. Returns can vary.'],
+  ['Emergency fund target',['Essential monthly expenses','Months of coverage'],[3000,6],(expenses, months) => expenses * months,'Target cash reserve.']
 ];
-for (const [name, labels, values, calculate, note] of calculators) {
+const toolDescriptions = [
+  ['winter-savings', 'Save in summer. Cover winter. See what to set aside each week or month.'],
+  ['retirement-savings', 'Estimate the monthly savings needed to reach your target balance by retirement.'],
+  ['emergency-savings', 'Find a cash reserve target based on your essential bills and how many months you want covered.']
+];
+for (const [index, [name, labels, values, calculate, note]] of calculators.entries()) {
+  const [id, description] = toolDescriptions[index];
   const card = document.createElement('article');
-  card.innerHTML = '<h3>' + name + '</h3><div class="fields">' + labels.map((label, index) =>
+  card.id = id;
+  const fields = '<div class="fields">' + labels.map((label, index) =>
     '<label>' + label + '<input type="number" min="0" step="any" required value="' + values[index] + '"></label>'
   ).join('') + '</div><output aria-label="' + name + ' estimate"></output><small>' + note + '</small>';
+  card.innerHTML = '<details><summary><h3>' + name + '</h3><p>' + description +
+    '</p></summary><div class="tool-body">' + fields + '</div></details>';
   const inputs = Array.from(card.querySelectorAll('input'));
   const output = card.querySelector('output');
   function update() {
@@ -146,6 +188,18 @@ for (const [name, labels, values, calculate, note] of calculators) {
   update();
   document.getElementById('calculators').append(card);
 }
+function openLinkedCalculator() {
+  const article = document.getElementById(window.location.hash.slice(1));
+  const details = article?.matches('#calculators article') && article.querySelector('details');
+  if (details) details.open = true;
+}
+window.addEventListener('hashchange', openLinkedCalculator);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  const article = link && document.getElementById(link.hash.slice(1));
+  if (article?.matches('#calculators article')) article.querySelector('details').open = true;
+});
+openLinkedCalculator();
 document.getElementById('newsletter-demo').addEventListener('submit', event => {
   event.preventDefault();
   event.currentTarget.reset();
