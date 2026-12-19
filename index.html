@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hard Hat Wealth Report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;color:#222;background:#f5f4ef}
+header{background:#171b1e;color:white;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+.brand{font-size:23px;letter-spacing:-1px}em{color:#ffca28;font-style:normal}nav a{color:white;margin-right:16px;text-decoration:none}
+.button,button{display:inline-block;background:#ffca28;color:#171b1e;padding:14px 22px;border:0;font-weight:800;text-decoration:none;cursor:pointer;border-radius:3px}
+.hero{background:#242629 linear-gradient(90deg,#111e 10%,#1119 65%,#1113);background-image:linear-gradient(90deg,#111e 10%,#1119 65%,#1113),url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=85');background-position:center;background-size:cover;color:white;padding:90px 6%;min-height:480px}
+.tag{color:#ffca28;font-size:13px;letter-spacing:2px;font-weight:800}h1{font-size:clamp(42px,7vw,86px);line-height:1.02;max-width:850px;margin:20px 0}h2{font-size:34px;margin:10px 0 24px}.hero p{max-width:560px;font-size:20px}
+.strip{background:#ffca28;padding:20px 6%;font-weight:800;text-align:center}section{padding:50px 6%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:20px}
+article{background:white;border:1px solid #ddd;border-radius:5px;overflow:hidden;padding:24px}article img{display:block;width:calc(100% + 48px);height:180px;object-fit:cover;margin:-24px -24px 12px}
+h3{font-size:23px;margin:10px 0}p{line-height:1.6}label{display:block;font-size:13px;font-weight:700;margin:12px 0}input{width:100%;padding:10px;border:1px solid #aaa;border-radius:3px;font:inherit}
+output{display:block;background:#f5f4ef;padding:14px;margin:14px 0 6px;font-size:23px;font-weight:800;overflow-wrap:anywhere}.dark{background:#171b1e;color:white}.dark input{max-width:360px}.dark form{display:flex;flex-wrap:wrap;gap:8px}footer{padding:24px 6%;font-size:13px;background:#111;color:#ccc}small{display:block;line-height:1.5}
+</style>
+<header><strong class="brand">▰ HARD HAT <em>WEALTH REPORT</em></strong><nav aria-label="Main"><a href="#learn">Learn</a><a href="#tools">Calculators</a><a href="#newsletter">Newsletter</a></nav></header>
+<main>
+<div class="hero"><div class="tag">FINANCIAL EDUCATION FOR THE TRADES</div><h1>Build more than buildings.<br><em>Build your wealth.</em></h1><p>Practical money knowledge for the people who build America. Make your paycheck work as hard as you do.</p><a class="button" href="#tools">Explore free calculators →</a></div>
+<div class="strip">EARN SMARTER &nbsp; / &nbsp; SAVE MORE &nbsp; / &nbsp; BUILD LONG-TERM WEALTH</div>
+<section id="learn"><div class="tag" style="color:#775900">THE FIELD GUIDE</div><h2>Money skills for real working lives.</h2><div class="grid">
+<article><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=700&q=80" alt="Construction site"><h3>Make overtime count</h3><p>Build your regular budget around base pay. Direct a portion of extra earnings toward debt, emergency savings and retirement before increasing spending.</p></article>
+<article><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80" alt="Construction planning"><h3>Prepare for slow seasons</h3><p>Calculate essential monthly expenses and build a cash reserve for gaps between jobs. Keep this money accessible rather than invested in volatile assets.</p></article>
+<article><h3>Build a retirement foundation</h3><p>Review employer matching, fees and vesting rules. Start with a sustainable contribution and increase it as your income allows. Investment returns are never guaranteed.</p></article>
+</div></section>
+<section id="tools"><h2>Put your numbers to work.</h2><p>Six free calculators. Estimates in US dollars, before taxes unless stated otherwise.</p><div class="grid" id="calculators"></div></section>
+<section class="dark" id="newsletter"><div class="tag">THE HARD HAT NEWSLETTER</div><h2>Build your financial future.</h2><p>Practical money lessons for the trades.</p><form id="newsletter-demo"><input type="email" required placeholder="Your email address" aria-label="Email address"><button>Join the newsletter</button></form><p id="notice" role="status">Demo signup. Email addresses are never collected here.</p></section>
+</main>
+<footer>HARD HAT WEALTH REPORT<br>For financial education. Seek professional advice for your individual circumstances. Photography from Unsplash.</footer>
+<script>
+const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+function growth(balance, contribution, annualRate, years) {
+  const rate = annualRate / 1200;
+  const months = years * 12;
+  const gain = Math.expm1(months * Math.log1p(rate));
+  return balance * (1 + gain) + contribution * (rate ? gain / rate : months);
+}
+function debtPayoff(balance, annualRate, payment) {
+  const rate = annualRate / 1200;
+  if (!balance) return '0 months';
+  if (payment <= balance * rate) return 'Payment too low';
+  const months = rate ? -Math.log1p(-balance * rate / payment) / Math.log1p(rate) : balance / payment;
+  return Number.isFinite(months) ? Math.ceil(months) + ' months' : 'Check inputs';
+}
+function mortgage(balance, annualRate, years) {
+  const rate = annualRate / 1200;
+  const months = years * 12;
+  if (months <= 0) return 'Enter a positive term';
+  return rate ? balance * rate / -Math.expm1(-months * Math.log1p(rate)) : balance / months;
+}
+const calculators = [
+  ['Overtime pay',['Hourly wage','Regular hours','Overtime hours'],[35,40,10],(wage, regular, extra) => wage * (regular + extra * 1.5),'Gross pay assuming overtime at 1.5×. Enter regular and overtime hours separately.'],
+  ['Compound growth',['Initial savings','Monthly contribution','Annual return %','Years'],[1000,300,7,20],growth,'Monthly compounding and end-of-month contributions.'],
+  ['Retirement savings',['Current balance','Monthly contribution','Annual return %','Years'],[10000,500,6,30],growth,'Nominal projected balance before taxes and fees.'],
+  ['Debt payoff',['Debt balance','Annual interest %','Monthly payment'],[10000,18,350],debtPayoff,'Fixed rate and monthly payment with no new charges.'],
+  ['Emergency fund',['Essential monthly expenses','Months of coverage'],[3000,6],(expenses, months) => expenses * months,'Target cash reserve.'],
+  ['Mortgage payment',['Loan amount','Annual interest %','Years'],[250000,6.5,30],mortgage,'Monthly principal and interest only.']
+];
+for (const [name, labels, values, calculate, note] of calculators) {
+  const card = document.createElement('article');
+  card.innerHTML = '<h3>' + name + '</h3>' + labels.map((label, index) =>
+    '<label>' + label + '<input type="number" min="0" step="any" required value="' + values[index] + '"></label>'
+  ).join('') + '<output aria-label="' + name + ' estimate"></output><small>' + note + '</small>';
+  const inputs = Array.from(card.querySelectorAll('input'));
+  const output = card.querySelector('output');
+  function update() {
+    if (inputs.some(input => !input.validity.valid)) {
+      output.textContent = 'Enter valid values';
+      return;
+    }
+    const result = calculate(...inputs.map(input => input.valueAsNumber));
+    output.textContent = typeof result === 'number' ? (Number.isFinite(result) ? currency.format(result) : 'Check inputs') : result;
+  }
+  card.addEventListener('input', update);
+  update();
+  document.getElementById('calculators').append(card);
+}
+document.getElementById('newsletter-demo').addEventListener('submit', event => {
+  event.preventDefault();
+  event.currentTarget.reset();
+  document.getElementById('notice').textContent = 'Demo complete. No email address was collected.';
+});
+</script>
+</html>
