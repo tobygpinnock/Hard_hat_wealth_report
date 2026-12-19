@@ -112,7 +112,7 @@ function retirementContribution(age, retirementAge, saved, annualRate, goal) {
     : 'Check inputs';
 }
 const calculators = [
-  ['Summer Savings for Winter',['Monthly winter expenses ($)','Expected monthly winter take-home income ($)','Slow winter months','Already set aside for winter ($)','Months left to save'],[3000,1000,3,1000,5],winterSavings,'Use zero if you expect no winter income. Weekly estimates use 52 weeks per year. Choose either the weekly or monthly target.'],
+  ['Summer Savings for Winter',['Monthly winter expenses ($)','Expected monthly winter take-home income ($)','How many slow winter months?','Already set aside for winter ($)','Months left to save'],[3000,1000,3,1000,5],winterSavings,'Use zero if you expect no winter income. Weekly estimates use 52 weeks per year. Choose either the weekly or monthly target.'],
   ['How Much Should I Save for Retirement?',['Current age','Expected retirement age','Already saved for retirement ($)','Expected annual return (%)','Target balance at retirement ($)'],[35,65,25000,5,500000],retirementContribution,'Assumes steady returns, monthly compounding and end-of-month deposits. Use a goal in future dollars. Estimate excludes inflation adjustments, taxes and fees. Returns can vary.'],
   ['Emergency fund',['Essential monthly expenses','Months of coverage'],[3000,6],(expenses, months) => expenses * months,'Target cash reserve.']
 ];
