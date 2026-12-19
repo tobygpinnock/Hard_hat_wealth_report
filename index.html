@@ -36,19 +36,6 @@ function growth(balance, contribution, annualRate, years) {
   const gain = Math.expm1(months * Math.log1p(rate));
   return balance * (1 + gain) + contribution * (rate ? gain / rate : months);
 }
-function debtPayoff(balance, annualRate, payment) {
-  const rate = annualRate / 1200;
-  if (!balance) return '0 months';
-  if (payment <= balance * rate) return 'Payment too low';
-  const months = rate ? -Math.log1p(-balance * rate / payment) / Math.log1p(rate) : balance / payment;
-  return Number.isFinite(months) ? Math.ceil(months) + ' months' : 'Check inputs';
-}
-function mortgage(balance, annualRate, years) {
-  const rate = annualRate / 1200;
-  const months = years * 12;
-  if (months <= 0) return 'Enter a positive term';
-  return rate ? balance * rate / -Math.expm1(-months * Math.log1p(rate)) : balance / months;
-}
 function winterSavings(expenses, income, winterMonths, saved, summerMonths) {
   if (winterMonths <= 0 || summerMonths <= 0) return 'Enter positive month counts';
   const gap = Math.max(0, expenses - income) * winterMonths;
@@ -62,12 +49,9 @@ function winterSavings(expenses, income, winterMonths, saved, summerMonths) {
 }
 const calculators = [
   ['Summer Savings for Winter',['Monthly winter essentials ($)','Expected monthly winter take-home income ($)','Slow winter months','Already set aside for winter ($)','Months left to save'],[3000,1000,3,1000,5],winterSavings,'Use zero if you expect no winter income. Weekly estimates use 52 weeks per year. Choose either the weekly or monthly target.'],
-  ['Overtime pay',['Hourly wage','Regular hours','Overtime hours'],[35,40,10],(wage, regular, extra) => wage * (regular + extra * 1.5),'Gross pay assuming overtime at 1.5×. Enter regular and overtime hours separately.'],
   ['Compound growth',['Initial savings','Monthly contribution','Annual return %','Years'],[1000,300,7,20],growth,'Monthly compounding and end-of-month contributions.'],
   ['Retirement savings',['Current balance','Monthly contribution','Annual return %','Years'],[10000,500,6,30],growth,'Nominal projected balance before taxes and fees.'],
-  ['Debt payoff',['Debt balance','Annual interest %','Monthly payment'],[10000,18,350],debtPayoff,'Fixed rate and monthly payment with no new charges.'],
-  ['Emergency fund',['Essential monthly expenses','Months of coverage'],[3000,6],(expenses, months) => expenses * months,'Target cash reserve.'],
-  ['Mortgage payment',['Loan amount','Annual interest %','Years'],[250000,6.5,30],mortgage,'Monthly principal and interest only.']
+  ['Emergency fund',['Essential monthly expenses','Months of coverage'],[3000,6],(expenses, months) => expenses * months,'Target cash reserve.']
 ];
 for (const [name, labels, values, calculate, note] of calculators) {
   const card = document.createElement('article');
