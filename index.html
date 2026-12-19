@@ -87,6 +87,10 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
   .hero-photo img { object-position:50% 52%; }
   .question { min-height:0; }
 }
+.tools-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,260px); align-items:center; gap:18px; margin-bottom:20px; }
+.tools-intro img { display:block; width:100%; height:auto; border-radius:4px; }
+.tools-intro .section-intro { margin-bottom:0; }
+@media(max-width:640px) { .tools-intro { grid-template-columns:minmax(0,1fr); } .tools-intro img { max-width:260px; } }
 </style>
 </head>
 <body>
@@ -123,7 +127,10 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
 </div>
 </div></section>
 <section id="tools" aria-labelledby="tools-title"><div class="wrap">
-<h2 id="tools-title">Calculators</h2><p class="section-intro">Choose a calculator, then enter your own numbers. All amounts are in US dollars.</p>
+<div class="tools-intro">
+<div><h2 id="tools-title">Calculators</h2><p class="section-intro">Choose a calculator, then enter your own numbers. All amounts are in US dollars.</p></div>
+<img src="/assets/construction-finance.webp" width="1536" height="1027" alt="A calculator, dollar bills, and a hard hat beside a construction site" loading="lazy" decoding="async">
+</div>
 <div id="calculators"></div>
 </div></section>
 <section id="newsletter"><div class="wrap"><h2>Monthly newsletter for construction workers</h2><p class="section-intro">A monthly personal finance newsletter for the construction workers building America. Each issue tackles real questions. Where does my money go? How much should I save for retirement, and how do I get started? How do I cover my bills when work slows down?</p><form id="newsletter-demo"><label>Email address<input type="email" required autocomplete="email" placeholder="you@example.com"></label><button>Try signup</button></form><p id="notice" role="status">Demo only. Email addresses aren’t collected.</p></div></section>
