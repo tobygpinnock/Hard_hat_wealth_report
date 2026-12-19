@@ -14,7 +14,8 @@ a{color:inherit}
 .wrap{width:min(var(--wrap),calc(100% - 48px));margin-inline:auto}
 header{background:white;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px}
-.brand{font-size:1.125rem;font-weight:780;letter-spacing:-.04em;text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:clamp(1.35rem,2.6vw,1.85rem);font-weight:800;line-height:1.1;letter-spacing:-.045em;text-decoration:none}
+.brand-icon{flex:none;width:1.2em;height:1.2em;color:var(--blue)}
 nav{display:flex;gap:clamp(12px,3vw,32px);flex-wrap:wrap}
 nav a{color:var(--muted);font-size:.875rem;font-weight:650;text-decoration:none}
 nav a:hover{text-decoration:underline}
@@ -70,7 +71,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="/">Hard Hat Wealth Report</a><nav aria-label="Main"><a href="#tools">Calculators</a><a href="#learn">Money guides</a><a href="#newsletter">Newsletter</a></nav></div></header>
+<header><div class="wrap bar"><a class="brand" href="/">
+<svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M5 21v-3a11 11 0 0 1 22 0v3" fill="#cbddea" stroke="currentColor" stroke-width="2"/>
+  <path d="M13 16V6h6v10" fill="#cbddea" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M3 21h26v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/>
+</svg>
+<span>Hard Hat Wealth Report</span></a><nav aria-label="Main"><a href="#tools">Calculators</a><a href="#learn">Money guides</a><a href="#newsletter">Newsletter</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
 <div class="hero-copy"><h1>Save in summer. Cover winter.</h1><p>Construction work can slow down in winter. Find out how much to set aside from your summer pay to cover the bills.</p><a class="button" href="#tools">Find my savings target</a></div>
