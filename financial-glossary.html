@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Glossary | Hard Hat Wealth Report</title>
+<meta name="description" content="Plain-language definitions for common terms on pay stubs, bank statements, loan offers and retirement accounts.">
+<style>
+:root {
+  --ink:#192e43; --muted:#435465; --paper:#f8f5ef; --white:#fffdf8;
+  --line:#d9d8d0; --blue:#245f81; --light:#e8eff5; --wrap:1120px;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
+a { color:inherit; }
+:focus-visible { outline:3px solid #1975a0; outline-offset:4px; }
+:where(section,article)[id] { scroll-margin-top:18px; }
+.wrap { width:min(var(--wrap),calc(100% - 48px)); margin-inline:auto; }
+.skip { position:absolute; left:12px; top:8px; transform:translateY(-160%); z-index:2; padding:10px; background:white; }
+.skip:focus { transform:none; }
+header { background:var(--white); border-bottom:1px solid var(--line); }
+.bar { display:flex; justify-content:space-between; align-items:center; gap:12px 24px; min-height:66px; }
+.brand { display:inline-flex; align-items:center; gap:8px; min-height:44px; text-decoration:none; font-size:clamp(1.06rem,2.6vw,1.35rem); font-weight:800; letter-spacing:-.035em; }
+.brand-icon { flex:none; width:1.45em; height:1.45em; color:var(--blue); }
+nav { display:flex; flex-wrap:wrap; gap:0 20px; }
+nav a { display:inline-flex; align-items:center; min-height:44px; color:var(--muted); font-size:.91rem; font-weight:650; text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+h1,h2,h3,p { margin:0; }
+h1,h2 { font-family:Georgia,serif; font-weight:600; line-height:1.04; letter-spacing:-.04em; }
+h1 { font-size:clamp(2.55rem,5.2vw,4.8rem); }
+h2 { font-size:clamp(2rem,3.6vw,3rem); }
+h3 { font-size:1.14rem; line-height:1.3; letter-spacing:-.018em; }
+.hero { background:var(--ink); color:var(--white); }
+.hero .wrap { display:grid; grid-template-columns:1.05fr 1fr; }
+.hero-copy { padding:clamp(25px,4.5vw,56px) clamp(14px,4vw,48px) clamp(25px,4.5vw,56px) 0; }
+.hero-copy p { max-width:47ch; color:#e1ebf2; margin:16px 0 20px; }
+.hero-photo { position:relative; min-height:180px; background:#657888; overflow:hidden; }
+.hero-photo img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; object-position:50% 52%; }
+.button,button { display:inline-block; min-height:44px; padding:10px 15px; border:1px solid transparent; border-radius:4px; background:var(--blue); color:white; font:inherit; font-size:.92rem; font-weight:750; cursor:pointer; text-decoration:none; }
+.button:hover,button:hover { background:#183f59; }
+.hero .button { background:#b9d8ec; color:var(--ink); }
+.hero .button:hover { background:#dcecf6; }
+.hero :focus-visible { outline-color:#dcecf6; }
+section:not(.hero) { padding-block:clamp(34px,5vw,64px); }
+.section-intro { color:var(--muted); margin:10px 0 24px; max-width:65ch; }
+.question-grid { display:grid; gap:10px; margin-top:20px; max-width:820px; }
+.guide-question { background:var(--white); border:1px solid var(--line); border-radius:4px; }
+.guide-question summary { display:block; position:relative; min-height:44px; list-style:none; cursor:pointer; padding:14px 46px 14px 17px; }
+.guide-question summary::-webkit-details-marker { display:none; }
+.guide-question summary::after { position:absolute; right:16px; top:13px; content:"+"; color:var(--blue); font-size:1.25rem; }
+.guide-question[open] summary::after { content:"−"; }
+.guide-question summary:hover h3 { text-decoration:underline; }
+.guide-question p { color:var(--muted); }
+.guide-question summary p { margin-top:4px; font-size:.94rem; }
+.guide-answer { padding:0 17px 16px; max-width:68ch; }
+.guide-answer p + p { margin-top:8px; }
+#calculators { border-top:1px solid var(--line); }
+#calculators article { border-bottom:1px solid var(--line); }
+#calculators summary { position:relative; list-style:none; cursor:pointer; padding:16px 42px 16px 12px; }
+#calculators summary::-webkit-details-marker { display:none; }
+#calculators summary::after { content:"+"; position:absolute; right:12px; top:12px; font-size:1.5rem; color:var(--blue); }
+#calculators details[open] summary::after { content:"−"; }
+#calculators summary p { margin-top:4px; color:var(--muted); font-size:.94rem; }
+#calculators summary:hover { background:var(--white); }
+.tool-body { padding:0 12px 18px; }
+.fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:12px; align-items:end; margin-bottom:16px; }
+label { display:block; font-size:.81rem; font-weight:650; line-height:1.3; }
+input { display:block; width:100%; margin-top:5px; border:1px solid #8498a9; border-radius:3px; padding:8px; color:var(--ink); background:white; font:inherit; font-size:1rem; }
+.fields input { min-height:44px; }
+output { display:block; padding:12px; background:var(--light); color:#223f58; font-weight:750; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+small { display:block; margin-top:9px; color:var(--muted); font-size:.79rem; }
+#newsletter { background:var(--light); }
+.newsletter-status { color:var(--ink); font-weight:750; }
+footer { background:#233446; color:#edf3f8; padding:23px 0; font-size:.85rem; }
+footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+@media(max-width:640px) {
+  .wrap { width:calc(100% - 32px); }
+  .bar { flex-wrap:wrap; gap:0 16px; padding-block:4px; }
+  nav { gap:0 18px; }
+  .hero .wrap,.question-grid { grid-template-columns:minmax(0,1fr); }
+  .hero .wrap { padding-bottom:16px; }
+  .hero-copy { padding:25px 0 19px; }
+  .hero-copy p { margin-block:12px 14px; }
+  .hero-photo { height:clamp(135px,39vw,205px); min-height:0; }
+  .hero-photo img { object-position:50% 52%; }
+  .question { min-height:0; }
+}
+.tools-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,260px); align-items:center; gap:18px; margin-bottom:20px; }
+.tools-intro img { display:block; width:100%; height:auto; border-radius:4px; }
+.tools-intro .section-intro { margin-bottom:0; }
+@media(max-width:640px) { .tools-intro { grid-template-columns:minmax(0,1fr); } .tools-intro img { max-width:260px; } }
+#learn { padding-bottom:clamp(22px,3vw,36px); }
+#learn .wrap { max-width:820px; }
+#learn h2 { text-align:center; }
+#tools { padding-top:clamp(22px,3vw,36px); }
+.guide-answer .guide-example { border-left:3px solid var(--blue); padding-left:12px; margin-top:13px; }
+.glossary { max-width:820px; padding-block:clamp(28px,5vw,60px); }
+.glossary h1 { font-size:clamp(2.4rem,6vw,4rem); }
+.glossary section:not(.hero) { padding-block:24px 12px; }
+.glossary h2 { font-size:clamp(1.65rem,4vw,2.25rem); }
+.glossary nav { border-block:1px solid var(--line); }
+.glossary dl { margin:14px 0 0; }
+.glossary dl div { border-top:1px solid var(--line); padding:10px 0; }
+.glossary dt { font-weight:750; }
+.glossary dd { margin:3px 0 0; color:var(--muted); }
+header a[aria-current="page"] { color:var(--blue); text-decoration:underline; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M5 21v-3a11 11 0 0 1 22 0v3" fill="#cbddea" stroke="currentColor" stroke-width="2"/>
+  <path d="M13 16V6h6v10" fill="#cbddea" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M3 21h26v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/>
+</svg><span>Hard Hat Wealth Report</span></a>
+<nav aria-label="Main"><a href="/#learn">Money guides</a><a href="/#tools">Calculators</a><a href="/#newsletter">Newsletter</a></nav>
+</div></header>
+<main id="main" class="wrap glossary" tabindex="-1">
+<h1>Financial glossary</h1>
+<p class="section-intro">Plain-language definitions for the terms you’ll see on pay stubs, bank statements, loan offers, and retirement paperwork.</p>
+<nav aria-label="Glossary topics"><a href="#retirement">Retirement accounts</a><a href="#banking">Bank accounts and savings</a><a href="#loans">Loans and credit</a><a href="#investing">Investing basics</a><a href="#paychecks">Paychecks and budgeting</a></nav>
+<section id="retirement"><h2>Retirement accounts</h2>
+<dl>
+<div><dt>401(k)</dt><dd>A workplace retirement plan that lets you contribute part of your pay. Some employers also contribute.</dd></div>
+<div><dt>IRA</dt><dd>An individual retirement arrangement you generally open on your own. Traditional and Roth IRAs have different tax rules.</dd></div>
+<div><dt>Traditional IRA</dt><dd>A retirement account whose contributions may be tax deductible. Withdrawals of deductible contributions and earnings are generally taxable.</dd></div>
+<div><dt>Roth IRA</dt><dd>A retirement account funded with after-tax dollars. Qualified withdrawals are tax-free.</dd></div>
+<div><dt>Contribution</dt><dd>Money you or your employer put into a retirement account.</dd></div>
+<div><dt>Employer match</dt><dd>Money an employer adds to your retirement account based on how much you contribute, under the plan’s rules.</dd></div>
+<div><dt>Vesting</dt><dd>Ownership of retirement benefits. A vesting schedule tells you when you earn the right to keep employer contributions.</dd></div>
+<div><dt>Pension</dt><dd>A retirement plan that promises a benefit, often paid monthly, based on a formula that may use your pay, years of service, or hours worked.</dd></div>
+<div><dt>Rollover</dt><dd>Moving eligible money from one retirement account or plan to another.</dd></div>
+<div><dt>Distribution</dt><dd>Money paid out of a retirement account. Tax treatment depends on the account and the withdrawal.</dd></div>
+<div><dt>Beneficiary</dt><dd>The person or organization you name to receive an account or benefit after your death.</dd></div>
+</dl></section>
+<section id="banking"><h2>Bank accounts and savings</h2>
+<dl>
+<div><dt>Checking account</dt><dd>An account for everyday spending, deposits, and bill payments.</dd></div>
+<div><dt>Savings account</dt><dd>An account for setting money aside. Many savings accounts earn interest.</dd></div>
+<div><dt>Available balance</dt><dd>The amount you can use now. It may differ from the displayed account balance because of holds or pending payments.</dd></div>
+<div><dt>Direct deposit</dt><dd>An electronic payment sent straight to your account, such as your paycheck.</dd></div>
+<div><dt>Overdraft</dt><dd>When a bank pays a transaction even though you don’t have enough money in the account to cover it. A fee may apply.</dd></div>
+<div><dt>Interest</dt><dd>Money an account pays you on deposits or money a lender charges you for borrowing.</dd></div>
+<div><dt>APY (annual percentage yield)</dt><dd>The annual rate a deposit account earns, including the effect of compounding. APY helps compare savings accounts and CDs.</dd></div>
+<div><dt>Compound interest</dt><dd>Interest calculated on the original balance and on interest already added to that balance.</dd></div>
+<div><dt>CD (certificate of deposit)</dt><dd>An account that holds money for a set period. Taking money out before the term ends may cost you a penalty.</dd></div>
+</dl></section>
+<section id="loans"><h2>Loans and credit</h2>
+<dl>
+<div><dt>Principal</dt><dd>The amount borrowed. On a loan statement, the principal balance is the amount still owed before interest and fees.</dd></div>
+<div><dt>APR (annual percentage rate)</dt><dd>The annualized cost of borrowing. For many loans, it includes interest and certain fees. A loan’s interest rate measures interest alone.</dd></div>
+<div><dt>Loan term</dt><dd>How long you have to repay a loan under its agreement.</dd></div>
+<div><dt>Fixed rate</dt><dd>An interest rate that stays the same for the stated fixed-rate period.</dd></div>
+<div><dt>Variable rate</dt><dd>An interest rate that can change under the loan agreement, often based on a benchmark.</dd></div>
+<div><dt>Amortization</dt><dd>Paying down a loan through scheduled payments. An amortization schedule shows how payments are split between principal and interest.</dd></div>
+<div><dt>Collateral</dt><dd>Property that backs a loan, such as a truck on an auto loan. The lender may take it if you don’t repay as agreed.</dd></div>
+<div><dt>Down payment</dt><dd>Money you pay upfront toward a purchase, reducing the amount you need to borrow.</dd></div>
+<div><dt>Credit limit</dt><dd>The maximum amount you’re allowed to borrow on a credit card or line of credit.</dd></div>
+<div><dt>Credit utilization</dt><dd>The share of your available revolving credit you’re using. A $300 balance on a card with a $1,000 limit is 30% utilization.</dd></div>
+<div><dt>Credit score</dt><dd>A number based on information in your credit report that lenders may use to assess how likely you are to repay.</dd></div>
+</dl></section>
+<section id="investing"><h2>Investing basics</h2>
+<dl>
+<div><dt>Stock</dt><dd>A share of ownership in a company.</dd></div>
+<div><dt>Bond</dt><dd>A loan you make to a government, company, or other issuer in exchange for promised payments.</dd></div>
+<div><dt>Index fund</dt><dd>A fund that aims to follow a market index, such as a group of stocks or bonds.</dd></div>
+<div><dt>ETF (exchange-traded fund)</dt><dd>A fund whose shares trade on an exchange during the trading day.</dd></div>
+<div><dt>Diversification</dt><dd>Spreading money across investments to reduce reliance on any one investment.</dd></div>
+<div><dt>Expense ratio</dt><dd>A fund’s annual operating costs as a percentage of its assets. These costs reduce what investors keep.</dd></div>
+<div><dt>Rate of return</dt><dd>How much an investment gained or lost over a period, expressed as a percentage.</dd></div>
+<div><dt>Inflation</dt><dd>A rise in prices over time that reduces how much the same amount of money can buy.</dd></div>
+</dl></section>
+<section id="paychecks"><h2>Paychecks and budgeting</h2>
+<dl>
+<div><dt>Gross pay</dt><dd>Your earnings before taxes and other deductions.</dd></div>
+<div><dt>Net pay</dt><dd>What you take home after taxes and other deductions.</dd></div>
+<div><dt>Withholding</dt><dd>Money taken out of your paycheck and sent to tax authorities toward your tax bill.</dd></div>
+<div><dt>Emergency fund</dt><dd>Cash set aside for unexpected costs or a sudden loss of income.</dd></div>
+<div><dt>Cash flow</dt><dd>Money coming in and going out over a period, such as a week or month.</dd></div>
+</dl></section>
+<section><h2>References</h2><ul>
+<li><a href="https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/glossary/">CFPB financial terms glossary</a></li>
+<li><a href="https://www.irs.gov/retirement-plans">IRS retirement plans</a></li>
+<li><a href="https://www.investor.gov/introduction-investing">Investor.gov introduction to investing</a></li>
+</ul></section>
+</main>
+<footer><div class="wrap"><strong>Hard Hat Wealth Report</strong><span>For financial education.</span></div></footer>
+</body>
+</html>
